@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-vm-bg: #0b0f1a;
+  --color-vm-surface: #111827;
+  --color-vm-card: #1f2937;
+  --color-vm-border: rgba(255, 255, 255, 0.06);
+  --color-vm-primary: #7b5cff;
+  --color-vm-secondary: #00d4ff;
+  --color-vm-accent: #ff4d8d;
+  --color-vm-muted: #9ca3af;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-vm-bg text-white font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 120% 80% at 50% -30%, rgba(123, 92, 255, 0.18), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(0, 212, 255, 0.08), transparent);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .vm-container {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .vm-section {
+    @apply py-16 md:py-20 lg:py-24;
+  }
+
+  .vm-section-tight {
+    @apply py-12 md:py-16;
+  }
+
+  .vm-btn-primary {
+    @apply inline-flex h-12 items-center justify-center rounded-xl px-8 text-sm font-semibold text-white shadow-lg transition-[transform,box-shadow] duration-200 hover:scale-[1.02] active:scale-[0.98];
+    background: linear-gradient(135deg, #7b5cff 0%, #6546e8 50%, #00d4ff 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 16px 48px -16px rgba(123, 92, 255, 0.55);
+  }
+
+  .vm-btn-primary:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-vm-secondary;
+  }
+
+  .vm-btn-secondary {
+    @apply inline-flex h-12 items-center justify-center rounded-xl border border-white/[0.12] bg-vm-surface/80 px-8 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:border-white/20 hover:bg-vm-card hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .vm-btn-secondary:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-vm-primary;
+  }
+
+  .vm-card {
+    @apply rounded-2xl border border-vm-border bg-vm-card/90 p-6 shadow-xl backdrop-blur-sm;
+  }
+
+  .vm-card-surface {
+    @apply rounded-2xl border border-vm-border bg-vm-surface/80 backdrop-blur-md;
+  }
+
+  .vm-text-gradient {
+    background: linear-gradient(90deg, #7b5cff 0%, #00d4ff 45%, #ff4d8d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .vm-badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-vm-surface/90 px-4 py-1.5 text-xs font-medium text-vm-muted backdrop-blur-sm;
+  }
+
+  .vm-gradient-ring {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 0 80px -20px rgba(123, 92, 255, 0.35);
+  }
+}
