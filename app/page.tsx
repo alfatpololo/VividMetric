@@ -1,14 +1,12 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { SocialProof } from "@/components/SocialProof";
-import { FeatureGrid } from "@/components/FeatureGrid";
-import { Solutions } from "@/components/Solutions";
-import { PerformanceMetrics } from "@/components/PerformanceMetrics";
-import { WorkflowSteps } from "@/components/WorkflowSteps";
-import { Integrations } from "@/components/Integrations";
-import { Testimonials } from "@/components/Testimonials";
-import { Pricing } from "@/components/Pricing";
-import { CTASection } from "@/components/CTASection";
+import { DemoWorkbench } from "@/components/DemoWorkbench";
+import { UseCasesSection } from "@/components/UseCasesSection";
+import { VideoGallery } from "@/components/VideoGallery";
+import { HowItWorks } from "@/components/HowItWorks";
+import { FeaturesVisual } from "@/components/FeaturesVisual";
+import { PricingCompact } from "@/components/PricingCompact";
+import { LandingCta } from "@/components/LandingCta";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -17,15 +15,13 @@ export default function Home() {
       <Navbar />
       <main className="flex flex-1 flex-col">
         <Hero />
-        <SocialProof />
-        <FeatureGrid />
-        <Solutions />
-        <PerformanceMetrics />
-        <WorkflowSteps />
-        <Integrations />
-        <Testimonials />
-        <Pricing />
-        <CTASection />
+        <DemoWorkbench />
+        <UseCasesSection />
+        <VideoGallery />
+        <HowItWorks />
+        <FeaturesVisual />
+        <PricingCompact />
+        <LandingCta />
       </main>
       <Footer />
     </div>

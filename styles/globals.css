@@ -28,7 +28,8 @@
 
 @layer components {
   .vm-container {
-    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+    margin-inline: auto;
+    width: min(1520px, calc(100% - clamp(24px, 6vw, 168px)));
   }
 
   .vm-section {
