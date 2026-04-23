@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
+import { PricingStyleGlowFrame } from "@/components/ui/PricingStyleGlowFrame";
 import { cn } from "@/lib/cn";
 
 const steps = [
@@ -615,7 +616,7 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-24 border-t border-white/[0.06] bg-[#0B0F1A] py-16 md:py-20 lg:py-24"
+      className="scroll-mt-24 border-t border-white/[0.06] bg-[#0B0F1A] py-16 md:py-20 lg:py-24 vm-section-edge-fade"
       aria-label="How it works"
     >
       <Container>
@@ -632,25 +633,28 @@ export function HowItWorks() {
           {steps.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.08}>
               <motion.article
-                className={cn(
-                  "@container flex h-full flex-col rounded-3xl border border-white/[0.08] bg-[#1F2937] p-5 md:p-6",
-                  "shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_28px_70px_-32px_rgba(0,0,0,0.9),0_0_60px_-28px_rgba(99,102,241,0.2)]",
-                )}
+                className="h-full"
                 whileHover={{
                   scale: 1.015,
                   transition: { type: "spring", stiffness: 400, damping: 30 },
                 }}
               >
-                {/* Tinggi mockup ~52% lebar kartu, dibatasi supaya tetap proporsional di layar lebar */}
-                <div className="min-h-[clamp(15.5rem,52cqw,21rem)] flex-1">
-                  <StepMockup kind={s.mockup} />
-                </div>
-                <div className="mt-6 border-t border-white/[0.07] pt-6">
-                  <h3 className="text-base font-semibold leading-snug text-white md:text-lg">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/45">{s.description}</p>
-                </div>
+                <PricingStyleGlowFrame
+                  edgeStagger={i}
+                  roundedClass="rounded-3xl"
+                  className="flex h-full min-h-0 flex-col bg-[#1F2937] p-5 md:p-6 @container"
+                >
+                  {/* Tinggi mockup ~52% lebar kartu, dibatasi supaya tetap proporsional di layar lebar */}
+                  <div className="min-h-[clamp(15.5rem,52cqw,21rem)] flex-1">
+                    <StepMockup kind={s.mockup} />
+                  </div>
+                  <div className="mt-6 border-t border-white/[0.07] pt-6">
+                    <h3 className="text-base font-semibold leading-snug text-white md:text-lg">
+                      {s.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/45">{s.description}</p>
+                  </div>
+                </PricingStyleGlowFrame>
               </motion.article>
             </Reveal>
           ))}

@@ -20,9 +20,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} h-full`}>
+    <html lang="en" className={`${plusJakarta.variable} relative h-full`}>
       <body
-        className="min-h-full flex flex-col font-sans antialiased"
+        className="relative min-h-full flex flex-col font-sans antialiased"
         suppressHydrationWarning
       >
         {children}

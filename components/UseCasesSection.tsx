@@ -3,16 +3,22 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
+import { PricingStyleGlowFrame } from "@/components/ui/PricingStyleGlowFrame";
 import { cn } from "@/lib/cn";
 
-const infoLabelClass = "text-xs font-semibold uppercase tracking-[0.22em] text-vm-secondary";
-const infoTitleClass = "mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl";
-const infoBodyClass = "mt-4 max-w-md text-sm leading-relaxed text-white/65 md:text-base";
+const infoLabelClass = "text-sm font-semibold uppercase tracking-[0.22em] text-vm-secondary";
+const infoTitleClass = "mt-3 text-4xl font-bold tracking-tight text-white md:text-5xl";
+const infoBodyClass = "mt-5 max-w-lg text-base leading-relaxed text-white/65 md:text-lg";
 const infoButtonClass =
-  "mt-7 inline-flex h-11 items-center justify-center rounded-full border border-white/20 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10";
+  "mt-8 inline-flex h-12 items-center justify-center rounded-full border border-white/20 px-7 text-base font-semibold text-white transition-colors hover:bg-white/10";
 
-const cardClass =
-  "flex min-h-[430px] w-full max-w-[430px] flex-col rounded-3xl border border-white/10 bg-[#1F2937] p-5 md:p-6 shadow-[0_0_0_1px_rgba(123,92,255,0.2),0_18px_64px_-28px_rgba(123,92,255,0.45)]";
+const modeCardCtaClass =
+  "mt-5 inline-flex h-12 w-full items-center justify-center rounded-full bg-vm-primary text-base font-semibold text-white shadow-[0_12px_28px_-14px_rgba(123,92,255,0.55)] transition-[opacity,filter] hover:brightness-110 active:brightness-95";
+
+/** Layout shell for mock cards in the grid (glow lives on PricingStyleGlowFrame only) */
+const cardShellRight = "w-full max-w-[520px] justify-self-end";
+const cardShellLeft = "w-full max-w-[520px] justify-self-start";
+const cardFrameClass = "flex min-h-[520px] w-full flex-col bg-[#0d1324] p-6 md:p-7";
 
 const TEXT_PROMPT_FULL =
   "A futuristic city at sunset with flying cars, cinematic depth, and smooth camera motion.";
@@ -24,6 +30,30 @@ type TextControlKey = "mode" | "size" | "length" | "color";
 type ImageStage = "upload" | "prompt" | "generating" | "done";
 type VideoStage = "upload" | "prompt" | "generating" | "done";
 
+function hash01(n: number, salt: number) {
+  const x = Math.sin(n * 12.9898 + salt * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+/** Deterministic star layout for Modes section sky (SSR-safe). */
+const MODES_STARS = Array.from({ length: 320 }, (_, i) => {
+  const u1 = hash01(i, 1);
+  const u2 = hash01(i, 2);
+  const u3 = hash01(i, 3);
+  const u4 = hash01(i, 4);
+  const size = u3 < 0.68 ? 1 : u3 < 0.9 ? 2 : 1.5;
+  const tone = u4 < 0.82 ? "white" : u4 < 0.93 ? "cyan" : "violet";
+  return {
+    leftPct: u1 * 92 + 4,
+    topPct: u2 * 86 + 7,
+    size,
+    duration: 2.1 + u1 * 3.6,
+    delay: u2 * 6.5,
+    variant: i % 2 === 0 ? "a" : "b",
+    tone,
+  } as const;
+});
+
 function ToolbarChip({ label, active = false }: { label: string; active?: boolean }) {
   return (
     <span
@@ -31,7 +61,7 @@ function ToolbarChip({ label, active = false }: { label: string; active?: boolea
         "inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors",
         active
           ? "border-vm-primary/60 bg-vm-primary/20 text-white"
-          : "border-white/10 bg-black/30 text-white/70",
+          : "border-white/10 bg-[#131a30]/80 text-white/78",
       )}
     >
       {label}
@@ -168,20 +198,60 @@ export function UseCasesSection() {
   }, []);
 
   return (
-    <section id="use-cases" aria-label="Modes Section" className="scroll-mt-24 bg-[#0B0F1A] py-14 md:py-20">
-      <Container>
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-10 text-center md:mb-14">
-            <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-vm-muted">Modes Section</p>
+    <section
+      id="use-cases"
+      aria-label="Modes Section"
+      className="relative isolate overflow-x-hidden scroll-mt-24 bg-[#0B0F1A] py-12 md:py-16 vm-section-edge-fade"
+    >
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        {/* Ambient rim light (primary + secondary), very low opacity */}
+        <div className="absolute left-1/2 top-0 h-[min(52vh,560px)] w-[min(110%,920px)] -translate-x-1/2 -translate-y-[48%] rounded-[100%] bg-vm-primary/[0.09] blur-[72px] md:bg-vm-primary/[0.11] md:blur-[88px]" />
+        <div className="absolute right-0 top-[6%] h-[min(42vh,440px)] w-[min(58vw,400px)] max-w-none translate-x-[18%] rounded-[100%] bg-vm-secondary/[0.06] blur-[64px] md:translate-x-[12%] md:blur-[80px]" />
+        <div className="absolute bottom-0 left-[8%] h-[min(28vh,300px)] w-[min(85vw,640px)] translate-y-[42%] rounded-[100%] bg-vm-primary/[0.05] blur-[56px]" />
+        <div
+          className="absolute inset-0 opacity-[0.55] mix-blend-screen"
+          style={{
+            background:
+              "radial-gradient(ellipse 90% 45% at 50% -8%, rgba(123, 92, 255, 0.07), transparent 52%), radial-gradient(ellipse 55% 40% at 92% 28%, rgba(0, 212, 255, 0.045), transparent 50%)",
+          }}
+        />
+        <div className="absolute inset-0">
+          {MODES_STARS.map((s, i) => (
+            <span
+              key={i}
+              className={cn(
+                "absolute rounded-full",
+                s.variant === "a" ? "vm-modes-star" : "vm-modes-star-b",
+                s.tone === "white" && "bg-white/[0.72] shadow-[0_0_2px_rgba(255,255,255,0.18)]",
+                s.tone === "cyan" && "bg-vm-secondary/[0.55] shadow-[0_0_3px_rgba(0,212,255,0.22)]",
+                s.tone === "violet" && "bg-vm-primary/[0.5] shadow-[0_0_3px_rgba(123,92,255,0.28)]",
+              )}
+              style={{
+                left: `${s.leftPct.toFixed(2)}%`,
+                top: `${s.topPct.toFixed(2)}%`,
+                width: s.size,
+                height: s.size,
+                animationDuration: `${s.duration.toFixed(2)}s`,
+                animationDelay: `${s.delay.toFixed(2)}s`,
+              }}
+            />
+          ))}
+        </div>
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
+      </div>
+      <Container className="relative z-[1]">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-8 text-center md:mb-10">
+            <p className="text-xs font-bold uppercase tracking-[0.26em] text-vm-muted">Modes Section</p>
           </div>
 
-          <div className="space-y-14 md:space-y-20">
+          <div className="space-y-16 md:space-y-24">
             <motion.article
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.65 }}
-              className="grid items-center gap-10 md:grid-cols-2 md:gap-14"
+              className="grid items-center gap-12 md:grid-cols-2 md:gap-16"
             >
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
@@ -203,24 +273,25 @@ export function UseCasesSection() {
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.55, delay: 0.2, type: "spring", stiffness: 240, damping: 20 }}
                 whileHover={{ scale: 1.03 }}
-                className={cardClass}
+                className={cardShellRight}
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">
-                  Enter your text
-                </p>
-                <div className="relative mt-3 h-24 rounded-xl border border-white/10 bg-black/35 p-3 text-xs leading-relaxed text-white/75">
+                <PricingStyleGlowFrame edgeStagger={0} roundedClass="rounded-3xl" className={cardFrameClass}>
+                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white/45">
+                    Enter your text
+                  </p>
+                <div className="relative mt-4 h-28 rounded-xl border border-white/10 bg-[#121a31]/85 p-4 text-sm leading-relaxed text-white/80">
                   {typedPrompt || " "}
                   {!isGenerating && !showTextPreview && (
                     <span className="ml-1 inline-block h-3 w-px animate-pulse bg-vm-secondary align-middle" />
                   )}
                 </div>
-                <div className="mt-3 flex flex-wrap gap-1.5">
+                <div className="mt-4 flex flex-wrap gap-2">
                   <ToolbarChip label="Mode" active={activeControl === "mode"} />
                   <ToolbarChip label="16:9" active={activeControl === "size"} />
                   <ToolbarChip label="5 sec" active={activeControl === "length"} />
                   <ToolbarChip label="Color" active={activeControl === "color"} />
                 </div>
-                <div className="relative mt-4 h-[150px] overflow-hidden rounded-2xl border border-white/10 bg-black/35">
+                <div className="relative mt-5 h-[210px] overflow-hidden rounded-2xl border border-white/10 bg-[#111a31]/88">
                   {showTextPreview ? (
                     <video
                       src={MODE_TEXT_VIDEO_SRC}
@@ -239,15 +310,13 @@ export function UseCasesSection() {
                     </div>
                   )}
                 </div>
-                <button
-                  type="button"
-                  className={cn(
-                    "mt-4 inline-flex h-10 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#8b5cf6] to-[#ec4899] text-sm font-semibold text-white transition-opacity",
-                    isGenerating && "opacity-90",
-                  )}
-                >
-                  {showTextPreview ? "Generate Again" : isGenerating ? "Generating..." : "Generate"}
-                </button>
+                  <button
+                    type="button"
+                    className={cn(modeCardCtaClass, isGenerating && "opacity-90")}
+                  >
+                    {showTextPreview ? "Generate Again" : isGenerating ? "Generating..." : "Generate"}
+                  </button>
+                </PricingStyleGlowFrame>
               </motion.div>
             </motion.article>
 
@@ -256,7 +325,7 @@ export function UseCasesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.65 }}
-              className="grid items-center gap-10 md:grid-cols-2 md:gap-14"
+              className="grid items-center gap-12 md:grid-cols-2 md:gap-16"
             >
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
@@ -264,20 +333,21 @@ export function UseCasesSection() {
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.55, delay: 0.1, type: "spring", stiffness: 240, damping: 20 }}
                 whileHover={{ scale: 1.03 }}
-                className={cardClass}
+                className={cardShellLeft}
               >
-                <div className="rounded-xl border border-white/10 bg-black/35 px-3.5 py-2.5 text-sm text-white/70">
-                  {imageStage === "upload" ? "Upload your image" : imageUploadedName}
-                </div>
+                <PricingStyleGlowFrame edgeStagger={1} roundedClass="rounded-3xl" className={cardFrameClass}>
+                  <div className="rounded-xl border border-white/10 bg-[#121a31]/85 px-4 py-3 text-base text-white/80">
+                    {imageStage === "upload" ? "Upload your image" : imageUploadedName}
+                  </div>
 
-                <div className="mt-3 h-20 rounded-xl border border-white/10 bg-black/35 p-3 text-xs leading-relaxed text-white/75">
+                <div className="mt-4 h-24 rounded-xl border border-white/10 bg-[#121a31]/85 p-4 text-sm leading-relaxed text-white/80">
                   {imageStage === "prompt" || imageStage === "generating" || imageStage === "done" ? imagePrompt : " "}
                   {imageStage === "prompt" && (
                     <span className="ml-1 inline-block h-3 w-px animate-pulse bg-vm-secondary align-middle" />
                   )}
                 </div>
 
-                <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#3f2a66] via-[#2b365e] to-[#173750]">
+                <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#3f2a66] via-[#2b365e] to-[#173750]">
                   {imageStage === "done" ? (
                     <video
                       src={MODE_IMAGE_VIDEO_SRC}
@@ -295,12 +365,12 @@ export function UseCasesSection() {
                       />
                       <div className="absolute inset-0 flex items-center justify-center">
                         {imageStage === "generating" ? (
-                          <div className="rounded-full border border-vm-primary/40 bg-black/45 px-3 py-1 text-xs font-medium text-white/85">
+                          <div className="rounded-full border border-vm-primary/40 bg-black/45 px-3.5 py-1.5 text-sm font-medium text-white/85">
                             Generating video...
                           </div>
                         ) : (
-                          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/25 backdrop-blur-sm">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white" aria-hidden>
+                          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/25 backdrop-blur-sm">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white" aria-hidden>
                               <path d="M8 5v14l11-7z" />
                             </svg>
                           </span>
@@ -310,19 +380,17 @@ export function UseCasesSection() {
                   )}
                 </div>
 
-                <button
-                  type="button"
-                  className={cn(
-                    "mt-4 inline-flex h-10 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#8b5cf6] to-[#ec4899] text-sm font-semibold text-white transition-opacity",
-                    imageStage === "generating" && "opacity-90",
-                  )}
-                >
-                  {imageStage === "generating"
-                    ? "Generating..."
-                    : imageStage === "done"
-                      ? "Generate Again"
-                      : "Generate"}
-                </button>
+                  <button
+                    type="button"
+                    className={cn(modeCardCtaClass, imageStage === "generating" && "opacity-90")}
+                  >
+                    {imageStage === "generating"
+                      ? "Generating..."
+                      : imageStage === "done"
+                        ? "Generate Again"
+                        : "Generate"}
+                  </button>
+                </PricingStyleGlowFrame>
               </motion.div>
 
               <motion.div
@@ -345,7 +413,7 @@ export function UseCasesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.65 }}
-              className="grid items-center gap-10 md:grid-cols-2 md:gap-14"
+              className="grid items-center gap-12 md:grid-cols-2 md:gap-16"
             >
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
@@ -367,18 +435,19 @@ export function UseCasesSection() {
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.55, delay: 0.2, type: "spring", stiffness: 240, damping: 20 }}
                 whileHover={{ scale: 1.03 }}
-                className={cardClass}
+                className={cardShellRight}
               >
-                <div className="rounded-xl border border-white/10 bg-black/35 px-3.5 py-2.5 text-sm text-white/70">
-                  {videoStage === "upload" ? "Upload your video" : videoUploadedName}
-                </div>
-                <div className="mt-3 h-20 rounded-xl border border-white/10 bg-black/35 p-3 text-xs leading-relaxed text-white/75">
+                <PricingStyleGlowFrame edgeStagger={2} roundedClass="rounded-3xl" className={cardFrameClass}>
+                  <div className="rounded-xl border border-white/10 bg-[#121a31]/85 px-4 py-3 text-base text-white/80">
+                    {videoStage === "upload" ? "Upload your video" : videoUploadedName}
+                  </div>
+                <div className="mt-4 h-24 rounded-xl border border-white/10 bg-[#121a31]/85 p-4 text-sm leading-relaxed text-white/80">
                   {videoStage === "prompt" || videoStage === "generating" || videoStage === "done" ? videoPrompt : " "}
                   {videoStage === "prompt" && (
                     <span className="ml-1 inline-block h-3 w-px animate-pulse bg-vm-secondary align-middle" />
                   )}
                 </div>
-                <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#22304f] to-[#1e1035]">
+                <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#22304f] to-[#1e1035]">
                   {videoStage === "done" ? (
                     <video
                       src={MODE_VIDEO_VIDEO_SRC}
@@ -393,12 +462,12 @@ export function UseCasesSection() {
                       <div className="absolute inset-0 opacity-35" style={{ background: "radial-gradient(circle at 35% 35%, rgba(0,212,255,0.2), transparent 48%)" }} />
                       <div className="absolute inset-0 flex items-center justify-center">
                         {videoStage === "generating" ? (
-                          <div className="rounded-full border border-vm-primary/40 bg-black/45 px-3 py-1 text-xs font-medium text-white/85">
+                          <div className="rounded-full border border-vm-primary/40 bg-black/45 px-3.5 py-1.5 text-sm font-medium text-white/85">
                             Generating video...
                           </div>
                         ) : (
-                          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/25 backdrop-blur-sm">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white" aria-hidden>
+                          <span className="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full bg-white/25 backdrop-blur-sm">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" className="ml-1 text-white" aria-hidden>
                               <path d="M8 5v14l11-7z" />
                             </svg>
                           </span>
@@ -407,19 +476,17 @@ export function UseCasesSection() {
                     </div>
                   )}
                 </div>
-                <button
-                  type="button"
-                  className={cn(
-                    "mt-4 inline-flex h-10 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#8b5cf6] to-[#ec4899] text-sm font-semibold text-white transition-opacity",
-                    videoStage === "generating" && "opacity-90",
-                  )}
-                >
-                  {videoStage === "generating"
-                    ? "Generating..."
-                    : videoStage === "done"
-                      ? "Generate Again"
-                      : "Generate"}
-                </button>
+                  <button
+                    type="button"
+                    className={cn(modeCardCtaClass, videoStage === "generating" && "opacity-90")}
+                  >
+                    {videoStage === "generating"
+                      ? "Generating..."
+                      : videoStage === "done"
+                        ? "Generate Again"
+                        : "Generate"}
+                  </button>
+                </PricingStyleGlowFrame>
               </motion.div>
             </motion.article>
           </div>

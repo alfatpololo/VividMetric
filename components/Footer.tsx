@@ -16,13 +16,13 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.06] py-8 md:py-9">
+    <footer className="relative border-t border-white/[0.06] py-8 md:py-9 vm-section-edge-fade">
       <Container>
-        <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-          <Link href="/" className="flex items-center gap-2 text-sm font-bold text-white">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-vm-primary to-vm-secondary text-xs font-bold">
-              V
-            </span>
+        <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-6 px-6 sm:flex-row sm:px-7 md:px-8">
+          <Link
+            href="/"
+            className="text-[20px] font-semibold leading-none tracking-tight text-white md:text-[22px]"
+          >
             VividMetric
           </Link>
           <nav className="flex flex-wrap justify-center gap-6 text-sm text-vm-muted">

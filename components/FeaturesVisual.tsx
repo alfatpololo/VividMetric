@@ -101,7 +101,10 @@ function FeatureIcon({ kind }: { kind: (typeof features)[number]["icon"] }) {
 
 export function FeaturesVisual() {
   return (
-    <section id="features" className="scroll-mt-24 border-t border-white/[0.06] py-14 md:py-20">
+    <section
+      id="features"
+      className="scroll-mt-24 border-t border-white/[0.06] py-14 md:py-20 vm-section-edge-fade"
+    >
       <Container>
         <div className="mx-auto max-w-3xl text-center">
           <motion.p

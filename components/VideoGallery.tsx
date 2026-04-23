@@ -22,7 +22,7 @@ export function VideoGallery() {
   return (
     <section
       id="gallery"
-      className="scroll-mt-24 border-t border-white/[0.06] py-10 md:py-12"
+      className="scroll-mt-24 border-t border-white/[0.06] py-10 md:py-12 vm-section-edge-fade"
       aria-label="Video gallery"
     >
       <Container>
