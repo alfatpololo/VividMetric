@@ -723,7 +723,7 @@ export function DemoWorkbench() {
         />
 
         <div className="relative z-[1] border-b border-white/[0.06] px-3 py-2.5 sm:px-4 sm:py-3 md:px-5">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 xl:max-w-7xl">
+          <div className="mx-auto flex w-full items-center justify-between gap-3">
             <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/40">
               Workbench
             </span>
@@ -733,7 +733,7 @@ export function DemoWorkbench() {
         </div>
 
         <div className="relative z-[1] px-3 pb-3 pt-3 sm:px-4 sm:pb-4 sm:pt-4 lg:px-5 lg:pb-4 lg:pt-5">
-          <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-4 sm:gap-5 xl:max-w-7xl lg:grid-cols-[minmax(220px,26%)_minmax(0,1fr)] xl:grid-cols-[minmax(240px,28%)_minmax(0,1fr)] lg:items-stretch lg:gap-5 xl:gap-6">
+          <div className="mx-auto grid w-full grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-[minmax(220px,24%)_minmax(0,1fr)] xl:grid-cols-[minmax(250px,24%)_minmax(0,1fr)] 2xl:grid-cols-[minmax(270px,23%)_minmax(0,1fr)] lg:items-stretch lg:gap-5 xl:gap-6">
             <aside className="order-2 flex min-h-0 min-w-0 flex-col lg:order-1 lg:h-full">
               <div
                 className={cn(
