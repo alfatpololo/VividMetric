@@ -103,7 +103,7 @@ export function FeaturesVisual() {
   return (
     <section
       id="features"
-      className="scroll-mt-24 border-t border-white/[0.06] py-14 md:py-20 vm-section-edge-fade"
+      className="scroll-mt-24 bg-[#070c1a] py-14 md:py-20"
     >
       <Container>
         <div className="mx-auto max-w-3xl text-center">
@@ -145,7 +145,7 @@ export function FeaturesVisual() {
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.55, delay: i * 0.08 }}
               whileHover={{ scale: 1.02 }}
-              className="group relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#070c1a] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] transition-[border-color,box-shadow,transform]"
+              className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] transition-[border-color,box-shadow,transform]"
             >
               {/* one horizontal + one vertical border light */}
               <motion.span

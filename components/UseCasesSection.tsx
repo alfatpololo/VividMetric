@@ -201,7 +201,7 @@ export function UseCasesSection() {
     <section
       id="use-cases"
       aria-label="Modes Section"
-      className="relative isolate overflow-x-hidden scroll-mt-24 bg-[#0B0F1A] py-12 md:py-16 vm-section-edge-fade"
+      className="relative isolate overflow-x-hidden scroll-mt-24 bg-[#0B0F1A] py-12 md:py-16"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
         {/* Ambient rim light (primary + secondary), very low opacity */}

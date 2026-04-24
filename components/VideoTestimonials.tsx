@@ -49,7 +49,7 @@ export function VideoTestimonials() {
     <section
       id="stories"
       aria-label="Customer stories"
-      className="relative isolate scroll-mt-24 overflow-hidden border-t border-white/[0.06] bg-[#05070f] py-16 md:py-20"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-[#070c1a] py-16 md:py-20"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_72%_48%_at_20%_0%,rgba(123,92,255,0.2),transparent_60%),radial-gradient(ellipse_64%_42%_at_86%_100%,rgba(0,212,255,0.12),transparent_64%)]"

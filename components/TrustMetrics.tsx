@@ -16,7 +16,7 @@ export function TrustMetrics() {
     <section
       id="trust"
       aria-label="Platform metrics"
-      className="relative isolate scroll-mt-24 overflow-hidden border-t border-white/[0.06] bg-[#0B0F1A] py-16 md:py-20 vm-section-edge-fade"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-[#0B0F1A] py-16 md:py-20"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_16%_0%,rgba(123,92,255,0.16),transparent_62%),radial-gradient(ellipse_58%_40%_at_86%_100%,rgba(0,212,255,0.1),transparent_62%)]"

@@ -60,9 +60,29 @@ export function PricingCompact() {
   return (
     <section
       id="pricing"
-      className="scroll-mt-24 border-t border-white/[0.06] py-14 md:py-18 vm-section-edge-fade"
+      className="scroll-mt-24 bg-[#070c1a] py-14 md:py-18"
     >
       <Container>
+        <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.4 }}
+            className="text-[10px] font-bold uppercase tracking-[0.24em] text-vm-muted"
+          >
+            Pricing
+          </motion.p>
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.45, delay: 0.05 }}
+            className="mx-auto mt-2 text-balance text-3xl font-bold tracking-tight text-white md:text-4xl"
+          >
+            Predictable plans for any team
+          </motion.h2>
+        </div>
         <div className="mx-auto grid max-w-6xl gap-3 lg:grid-cols-3 lg:gap-4">
           {tiers.map((t, i) => (
             <motion.article

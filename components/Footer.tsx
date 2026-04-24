@@ -16,7 +16,7 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/[0.06] py-8 md:py-9 vm-section-edge-fade">
+    <footer className="relative bg-[#070c1a] py-8 md:py-9">
       <Container>
         <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-6 px-6 sm:flex-row sm:px-7 md:px-8">
           <Link

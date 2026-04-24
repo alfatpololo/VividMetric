@@ -21,7 +21,7 @@ export function LiveActivityStrip() {
   return (
     <section
       aria-label="Service status"
-      className="border-t border-white/[0.06] bg-[#05070f] py-3 md:py-3.5"
+      className="bg-[#070c1a] py-3 md:py-3.5"
     >
       <Container>
         <p className="text-center text-[11px] leading-relaxed text-white/40 md:text-xs">

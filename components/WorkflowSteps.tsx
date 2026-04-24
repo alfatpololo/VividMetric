@@ -25,7 +25,7 @@ const steps = [
 
 export function WorkflowSteps() {
   return (
-    <section id="workflow" className="vm-section border-t border-white/[0.04] bg-vm-surface/20">
+    <section id="workflow" className="vm-section border-t border-white/[0.04]">
       <Container>
         <Reveal className="mx-auto mb-14 max-w-2xl text-center md:mb-20">
           <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl lg:text-5xl">

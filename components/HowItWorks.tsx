@@ -616,7 +616,7 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-24 border-t border-white/[0.06] bg-[#0B0F1A] py-16 md:py-20 lg:py-24 vm-section-edge-fade"
+      className="scroll-mt-24 bg-[#0B0F1A] py-16 md:py-20 lg:py-24"
       aria-label="How it works"
     >
       <Container>

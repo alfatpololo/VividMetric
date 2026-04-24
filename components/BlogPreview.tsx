@@ -43,7 +43,7 @@ export function BlogPreview() {
     <section
       id="blog"
       aria-label="From the blog"
-      className="relative isolate scroll-mt-24 overflow-hidden border-t border-white/[0.06] bg-[#05070f] py-20 md:py-28"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-[#070c1a] py-20 md:py-28"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_72%_44%_at_14%_0%,rgba(123,92,255,0.15),transparent_60%),radial-gradient(ellipse_56%_38%_at_88%_100%,rgba(0,212,255,0.08),transparent_62%)]"
